@@ -4301,10 +4301,18 @@ const Settings = (() => {
     uniform vec3 uSunDirection;
     uniform float uNight;
     uniform float uLights;
+    uniform float uWinter;
 
     varying vec2 vUv;
     varying vec3 vWorldNormal;
     varying vec3 vWorldPosition;
+
+    float snowWave(vec2 uv) {
+      return
+        sin((uv.x * 7.0 + uv.y * 2.3) * 6.2831853) +
+        0.5 * sin((uv.x * 17.0 - uv.y * 5.0) * 6.2831853) +
+        0.25 * sin((uv.x * 31.0 + uv.y * 9.0) * 6.2831853);
+    }
 
     void main() {
       vec3 normal = normalize(vWorldNormal);
@@ -4321,13 +4329,23 @@ const Settings = (() => {
       float ambient = mix(0.17, 0.04, uNight);
       vec3 color = dayColor * (ambient + diffuse * 1.05);
 
+      float oceanMask = texture2D(uSpecMap, vUv).r;
+      float landMask = 1.0 - smoothstep(0.2, 0.65, oceanMask);
+      float snowLine = 0.68 + snowWave(vUv) * 0.03;
+      float snowAmount = smoothstep(snowLine, snowLine + 0.14, vUv.y) * landMask * uWinter;
+      float snowTone = 0.88 + 0.12 * sin((vUv.x * 43.0 + vUv.y * 17.0) * 6.2831853);
+      vec3 snowColor = vec3(0.9, 0.94, 0.98) * snowTone * (ambient + diffuse);
+      color = mix(color, snowColor, clamp(snowAmount, 0.0, 1.0));
+      float oceanIce = smoothstep(0.87, 0.96, vUv.y) * oceanMask * uWinter;
+      vec3 iceColor = vec3(0.7, 0.82, 0.93) * (ambient + diffuse * 0.9);
+      color = mix(color, iceColor, oceanIce * 0.55);
+
       float cloudShadow = texture2D(uCloudMap, vUv + vec2(0.0022, 0.0013)).a;
       color *= 1.0 - cloudShadow * 0.24 * daySide;
 
       float rim = 1.0 - max(dot(normal, viewDir), 0.0);
       color *= 1.0 - pow(rim, 2.5) * 0.32;
 
-      float oceanMask = texture2D(uSpecMap, vUv).r;
       vec3 halfVector = normalize(sunDir + viewDir);
       float specular = pow(max(dot(normal, halfVector), 0.0), 44.0);
       color += vec3(0.55, 0.75, 1.0) * specular * oceanMask * daySide *
@@ -4351,7 +4369,8 @@ const Settings = (() => {
     uCloudMap: { value: cloudsTexture },
     uSunDirection: { value: new THREE.Vector3(0, 0.3, 1).normalize() },
     uNight: { value: 0 },
-    uLights: { value: 0 }
+    uLights: { value: 0 },
+    uWinter: { value: 0 }
   };
 
   const earthMaterial = new THREE.ShaderMaterial({
@@ -4359,6 +4378,14 @@ const Settings = (() => {
     vertexShader: earthVertexShader,
     fragmentShader: earthFragmentShader
   });
+
+  function updateWinterLook() {
+    const month = new Date().getMonth();
+    earthUniforms.uWinter.value = month === 11 || month === 0 || month === 1 ? 1 : 0;
+  }
+
+  updateWinterLook();
+  window.setInterval(updateWinterLook, 60000);
 
   const atmosphereVertexShader =   `
     varying vec3 vWorldNormal;
