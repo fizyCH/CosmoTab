@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/Firefox-supported-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox">
   <img src="https://img.shields.io/badge/Firefox%20Android-supported-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox for Android">
   <img src="https://img.shields.io/badge/Chrome-supported-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome">
-  <img src="https://img.shields.io/badge/version-2.6.18-8A7BFF?style=for-the-badge" alt="Version 2.6.18">
+  <img src="https://img.shields.io/badge/version-2.6.19-8A7BFF?style=for-the-badge" alt="Version 2.6.19">
   <img src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -89,6 +89,8 @@ Choose **Folder** in the add dialog to create a folder. It opens as a transparen
 </p>
 
 The liquid-glass player has previous, play/pause and next controls. Pausing no longer hides it: the panel stays on the new tab and the same button resumes playback. Previous and next use the site's own controls when available and fall back to media keys.
+
+The glass of the player and weather widget is rendered by [LiquidGlass](https://github.com/ybouane/liquidglass) (MIT): WebGL shaders add refraction, blur, chromatic aberration, specular highlights and a soft shadow. If WebGL or the library is unavailable, the CSS glass remains as a fallback.
 
 ## Settings
 

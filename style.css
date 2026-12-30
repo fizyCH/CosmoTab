@@ -811,6 +811,42 @@ body.folder-open .bookmarks-widget > .tiles-nav {
   pointer-events: auto;
 }
 
+.top-widgets > .top-glass-bg {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top-widgets > .is-liquid-glass {
+  z-index: 1;
+  isolation: isolate;
+}
+
+.media-player.is-liquid-glass,
+.weather-widget.is-liquid-glass {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.media-player.is-liquid-glass::before,
+.media-player.is-liquid-glass::after {
+  display: none;
+}
+
+.weather-widget.is-liquid-glass:hover,
+.weather-widget.is-liquid-glass:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+
 body.layout-bottom .top-widgets {
   top: auto;
   bottom: clamp(12px, 2.2vh, 22px);
