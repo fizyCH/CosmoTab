@@ -107,40 +107,40 @@
 
   function setupConfig() {
     player.dataset.config = JSON.stringify({
-      blurAmount: 0.14,
-      refraction: 0.58,
-      chromAberration: 0.035,
-      edgeHighlight: 0.065,
-      specular: 0.32,
-      fresnel: 0.85,
-      distortion: 0.015,
+      blurAmount: 0.22,
+      refraction: 0.42,
+      chromAberration: 0.025,
+      edgeHighlight: 0.06,
+      specular: 0.16,
+      fresnel: 0.65,
+      distortion: 0.012,
       cornerRadius: 24,
-      zRadius: 42,
+      zRadius: 10,
       opacity: 1,
       saturation: 0.08,
-      tintStrength: 0.04,
+      tintStrength: 0.05,
       brightness: 0.02,
-      shadowOpacity: 0.32,
-      shadowSpread: 10,
-      shadowOffsetY: 5
+      shadowOpacity: 0.34,
+      shadowSpread: 12,
+      shadowOffsetY: 4
     });
 
     weather.dataset.config = JSON.stringify({
-      blurAmount: 0.16,
-      refraction: 0.55,
-      chromAberration: 0.03,
-      edgeHighlight: 0.06,
-      specular: 0.3,
-      fresnel: 0.82,
-      distortion: 0.012,
+      blurAmount: 0.24,
+      refraction: 0.4,
+      chromAberration: 0.02,
+      edgeHighlight: 0.055,
+      specular: 0.14,
+      fresnel: 0.6,
+      distortion: 0.01,
       cornerRadius: 22,
-      zRadius: 36,
+      zRadius: 8,
       opacity: 1,
       saturation: 0.08,
-      tintStrength: 0.04,
+      tintStrength: 0.05,
       brightness: 0.02,
-      shadowOpacity: 0.3,
-      shadowSpread: 8,
+      shadowOpacity: 0.34,
+      shadowSpread: 12,
       shadowOffsetY: 4
     });
   }
